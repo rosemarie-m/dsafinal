@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structures - CS Project</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Raleway:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">✨ CS Project</a>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="algorithms.html">Algorithms/Pseudocode</a></li>
+        <li class="nav-item"><a class="nav-link active" href="datastructures.html">Data Structures</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-5 pt-4">
+    <div class="text-center mb-5">
+        <h2 class="section-title">Interactive Data Structures</h2>
+        <div class="alert alert-light shadow-sm d-inline-block px-5 border-0" style="color: #6d597a; background: white;">
+            <strong>Try it out!</strong> The code is editable (for practice). <br>
+            <small>The buttons below control the visual demo.</small>
+        </div>
+    </div>
+
+    <!-- 1. ARRAY -->
+    <h3 class="section-title">1. Array</h3>
+    <div class="row mb-5">
+        <div class="col-lg-6">
+            <h6 class="text-uppercase fw-bold" style="color: #b56576;">Python Implementation:</h6>
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                    <span class="lang-label">Python 3.10</span>
+                </div>
+<textarea class="code-input" spellcheck="false">
+# Python Lists work as Arrays
+arr = [10, 20, 30]
+
+# Access Element
+print(arr[0]) 
+
+# Insert Element
+arr.append(40) 
+
+# Delete Element
+arr.remove(20)
+
+# Traverse/Print
+for x in arr:
+    print(x)
+</textarea>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="demo-box h-100">
+                <h5 style="color: #6d597a;">Interactive Demo</h5>
+                <div class="input-group mb-3">
+                    <input type="text" id="array-input" class="form-control" placeholder="Enter value">
+                    <button class="btn btn-outline-light text-dark border" onclick="arrayInsert()">Insert</button>
+                    <button class="btn btn-outline-danger" onclick="arrayDelete()">Delete</button>
+                </div>
+                <p style="color: #b56576;"><strong>Current Array:</strong></p>
+                <div id="array-visual" class="visual-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. STACK -->
+    <h3 class="section-title">2. Stack (Infix, Prefix, Postfix)</h3>
+    <div class="row mb-5">
+        <div class="col-lg-6">
+            <h6 class="text-uppercase fw-bold" style="color: #b56576;">Python Implementation:</h6>
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                    <span class="lang-label">Python 3.10</span>
+                </div>
+<textarea class="code-input" spellcheck="false" style="height: 350px;">
+# 1. Stack Operations
+stack = []
+stack.append(1) # Push
+stack.pop()     # Pop
+top = stack[-1] # Peek
+print(stack)    # Display
+
+# 2. Infix to Postfix Conversion
+def to_postfix(expr):
+    precedence = {'+':1, '-':1, '*':2, '/':2, '^':3}
+    stack = []
+    output = ""
+    for char in expr:
+        if char.isalnum(): 
+            output += char
+        elif char == '(': 
+            stack.append('(')
+        elif char == ')':
+            while stack and stack[-1] != '(':
+                output += stack.pop()
+            stack.pop() # Remove '('
+        else: # Operator
+            while stack and stack[-1] != '(' and \
+                  precedence[char] <= precedence.get(stack[-1], 0):
+                output += stack.pop()
+            stack.append(char)
+    while stack:
+        output += stack.pop()
+    return output
+</textarea>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="demo-box h-100">
+                <h5 style="color: #6d597a;">A. Stack Visual (LIFO)</h5>
+                
+                <!-- Buttons: Push/Pop/Peek/Display -->
+                <div class="input-group mb-2">
+                    <input type="text" id="stack-input" class="form-control" placeholder="Enter value">
+                    <button class="btn btn-success" style="background: #80ed99; border:none; color: #2d3436;" onclick="stackPush()">Push</button>
+                    <button class="btn btn-warning" style="background: #ffe66d; border:none; color: #2d3436;" onclick="stackPop()">Pop</button>
+                </div>
+                <div class="d-flex gap-2 mb-3">
+                    <button class="btn flex-fill text-white" style="background: #a18cd1;" onclick="stackPeek()">Peek (Top)</button>
+                    <button class="btn flex-fill text-white" style="background: #ff9a9e;" onclick="stackDisplay()">Display All</button>
+                </div>
+
+                <div id="stack-visual" class="visual-container" style="min-height: 100px;"></div>
+                
+                <div class="mt-2 p-2 rounded" style="background: rgba(255,255,255,0.8); border: 1px solid #fecfef;">
+                    <small class="text-muted">Log:</small>
+                    <p id="stack-message" class="fw-bold mb-0" style="color: #6d597a;">Ready...</p>
+                </div>
+                
+                <hr>
+
+                <h5 style="color: #6d597a;">B. Expression Converter</h5>
+                <p class="small text-muted">Enter Infix (e.g., A+B*C)</p>
+                <div class="input-group mb-3">
+                    <input type="text" id="infix-input" class="form-control" placeholder="(A+B)">
+                    <button class="btn btn-secondary" onclick="convertExpression()">Convert</button>
+                </div>
+                <div class="alert alert-light border shadow-sm">
+                    <strong style="color: #b56576;">Infix:</strong> <span id="out-infix" class="fw-bold text-dark"></span><br>
+                    <strong style="color: #b56576;">Postfix:</strong> <span id="out-postfix" class="fw-bold text-dark"></span><br>
+                    <strong style="color: #b56576;">Prefix:</strong> <span id="out-prefix" class="fw-bold text-dark"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. QUEUE -->
+    <h3 class="section-title">3. Queue (FIFO)</h3>
+    <div class="row mb-5">
+        <div class="col-lg-6">
+            <h6 class="text-uppercase fw-bold" style="color: #b56576;">Python Implementation:</h6>
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                    <span class="lang-label">Python 3.10</span>
+                </div>
+<textarea class="code-input" spellcheck="false">
+queue = []
+
+# Enqueue (Add to rear)
+queue.append("A")
+queue.append("B")
+
+# Dequeue (Remove from front)
+if len(queue) > 0:
+    item = queue.pop(0)
+    print(item)
+</textarea>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="demo-box h-100">
+                <h5 style="color: #6d597a;">Interactive Demo</h5>
+                <div class="input-group mb-3">
+                    <input type="text" id="queue-input" class="form-control" placeholder="Enter value">
+                    <button class="btn btn-outline-success" onclick="queueEnqueue()">Enqueue</button>
+                    <button class="btn btn-outline-warning" onclick="queueDequeue()">Dequeue</button>
+                </div>
+                <p style="color: #b56576;"><strong>Queue Visual (Left is Front):</strong></p>
+                <div id="queue-visual" class="visual-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. TREES -->
+    <h3 class="section-title">4. Tree Traversals</h3>
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h6 class="text-uppercase fw-bold" style="color: #b56576;">Python Implementation:</h6>
+                    <div class="code-window">
+                        <div class="code-header">
+                            <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                            <span class="lang-label">Python 3.10</span>
+                        </div>
+<textarea class="code-input" spellcheck="false" style="height: 400px;">
+class Node:
+    def __init__(self, v):
+        self.left = None
+        self.right = None
+        self.val = v
+
+# 1. Inorder (Left, Root, Right)
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.val)
+        inorder(root.right)
+
+# 2. Preorder (Root, Left, Right)
+def preorder(root):
+    if root:
+        print(root.val)
+        preorder(root.left)
+        preorder(root.right)
+
+# 3. Postorder (Left, Right, Root)
+def postorder(root):
+    if root:
+        postorder(root.left)
+        postorder(root.right)
+        print(root.val)
+</textarea>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="demo-box h-100">
+                        <h5 style="color: #6d597a;">Interactive Traversal Calculator</h5>
+                        <p class="text-muted">Enter numbers separated by commas to build a Binary Search Tree (BST).</p>
+                        <div class="input-group mb-3">
+                            <input type="text" id="tree-input" class="form-control" placeholder="e.g. 50, 30, 20, 40, 70">
+                            <button class="btn btn-primary" onclick="processTree()">Calculate</button>
+                        </div>
+                        <div class="mt-3 p-3 rounded border" style="background: rgba(255,255,255,0.7);">
+                            <p><strong style="color: #b56576;">Inorder:</strong> <span id="out-inorder" class="fw-bold text-dark">...</span></p>
+                            <p><strong style="color: #b56576;">Preorder:</strong> <span id="out-preorder" class="fw-bold text-dark">...</span></p>
+                            <p><strong style="color: #b56576;">Postorder:</strong> <span id="out-postorder" class="fw-bold text-dark">...</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center py-4 mt-5">
+    <p class="mb-0">Designed with ❤ | &copy; 2025 Group Project</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
